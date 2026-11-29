@@ -1,5 +1,7 @@
 # VeSync with Cosori Turbo Tower Pro
 
+[![GitHub stars](https://img.shields.io/github/stars/KindOfNerdy/ha-vesync-turbotower?style=social)](https://github.com/KindOfNerdy/ha-vesync-turbotower)
+
 [Deutsch](README.de.md)
 
 Fork of the official Home Assistant **VeSync** integration that adds support for the **Cosori Turbo Tower Pro Smart** (CAF-DC111S-AEU / CAF-DC113S-ADE), a dual-basket air fryer.
@@ -83,7 +85,7 @@ To go back to the official integration, remove it in the Marketplace and restart
 
 ## Support
 
-If this saves you time, you can [buy me a coffee on Ko-fi](https://ko-fi.com/kindofnerdy) ☕
+If this saves you time, a ⭐ on GitHub helps others find the integration. And if you like, you can [buy me a coffee on Ko-fi](https://ko-fi.com/kindofnerdy) ☕
 
 ## License
 
