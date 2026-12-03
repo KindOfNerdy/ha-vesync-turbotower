@@ -50,11 +50,11 @@ Für ein fertiges Dashboard gibt es eine eigene Karte, die [VeSync Air Fryer Car
 
 Version 0.4.0 benennt „Zone“ in „Korb“ um und ersetzt Entitäten: neue Entity-IDs, der Schalter „Direktstart“ entfällt (dafür die Buttons „An Gerät senden“), Pause/Fortsetzen sind getrennte Buttons, die Aktionen `stop`, `pause`, `resume` und `quit_sync` entfallen (Buttons nutzen). In `start_cook` heißt `zone` jetzt `basket`, `direct_start` wird zu `send_only`. Alte Entitäten unter *Einstellungen → Geräte* entfernen und Dashboards/Automationen anpassen.
 
-## Korrekturen gegenüber pyvesync 3.5.1
+## Korrekturen gegenüber pyvesync 3.6.0
 
-Basiert auf pyvesync 3.5.1 (enthält inzwischen Pause/Fortsetzen, Sync/Match, `cookEnd` und die Absturz-Korrektur aus unseren Beiträgen). Nur noch angewendet, solange pyvesync sie braucht:
+Basiert auf pyvesync 3.6.0, das inzwischen Pause/Fortsetzen, Sync/Match, `cookEnd` und das Senden eines Programms ans Gerät (`ready_start`) aus unseren Beiträgen enthält. Nur noch angewendet, solange pyvesync sie braucht:
 
-- Backen ab 80 °C wie in der Anleitung ([#598](https://github.com/webdjoe/pyvesync/issues/598))
+- Backen ab 80 °C wie in der Anleitung ([#598](https://github.com/webdjoe/pyvesync/issues/598), [#613](https://github.com/webdjoe/pyvesync/pull/613))
 - Firmware des Airfryers wird mit abgefragt ([#601](https://github.com/webdjoe/pyvesync/pull/601))
 - Am Bedienfeld gewähltes, nicht gestartetes Programm behält seine Werte (statt wie „Aus“ auszusehen)
 

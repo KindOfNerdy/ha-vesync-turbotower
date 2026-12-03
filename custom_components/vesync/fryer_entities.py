@@ -15,7 +15,7 @@ from typing import override
 
 from pyvesync.base_devices.fryer_base import VeSyncFryer
 from pyvesync.base_devices.vesyncbasedevice import VeSyncBaseDevice
-from pyvesync.const import AirFryerChamber, AirFryerCookStatus
+from pyvesync.const import AirFryerChamber, AirFryerCookStatus, AirFryerPresetRecipe
 from pyvesync.utils.errors import VeSyncError
 
 from homeassistant.components.button import ButtonEntity
@@ -39,7 +39,7 @@ from .fryer import (
     can_stop,
     clamp_minutes,
     clamp_temperature,
-    cook_config,
+    cook_recipe,
     cook_status,
     end_baskets,
     is_busy,
@@ -337,14 +337,14 @@ class FryerButton(FryerEntity, ButtonEntity):
         if action in ("start", "start_both"):
             self._attr_entity_registry_enabled_default = False
 
-    def _config(self, basket: int) -> dict:
+    def _recipe(self, basket: int) -> AirFryerPresetRecipe:
         basket_form = self.form.baskets[basket]
         try:
             validate(basket_form.program, basket_form.temperature, basket_form.minutes)
         except ValueError as err:
             raise validation_error("invalid_values", details=str(err)) from err
-        return cook_config(
-            self.device, basket, basket_form.program, basket_form.temperature, basket_form.minutes
+        return cook_recipe(
+            self.device, basket_form.program, basket_form.temperature, basket_form.minutes
         )
 
     def _baskets_in(self, *statuses: AirFryerCookStatus) -> list[int]:
@@ -356,21 +356,24 @@ class FryerButton(FryerEntity, ButtonEntity):
         dev, action = self.device, self._action
         if action in ("start", "send"):
             self._check_editable()
-            configs = [self._config(self._basket)]
+            recipe = self._recipe(self._basket)
             ready = action == "send"
             await run_commands(
-                self.coordinator, lambda: start_cook(dev, configs, ready_start=ready)
+                self.coordinator,
+                lambda: start_cook(dev, self._basket, recipe, ready_start=ready),
             )
         elif action in ("start_both", "send_both"):
             for basket in BASKETS:
                 check_startable(dev, int(basket))
             mode = self.form.start_mode
-            first = self._config(1)
-            configs = [first, {**first, "chamber": 2}] if mode == "match" else [first, self._config(2)]
+            first = self._recipe(1)
+            second = None if mode == "match" else self._recipe(2)
             ready = action == "send_both"
             await run_commands(
                 self.coordinator,
-                lambda: start_cook(dev, configs, sync_type=SYNC_TYPES[mode], ready_start=ready),
+                lambda: start_cook(
+                    dev, None, first, second, sync_type=SYNC_TYPES[mode], ready_start=ready
+                ),
             )
         elif action == "pause":
             if cook_status(dev, self._basket) != AirFryerCookStatus.COOKING:

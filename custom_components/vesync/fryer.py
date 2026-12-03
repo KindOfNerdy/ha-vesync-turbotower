@@ -1,20 +1,26 @@
 """Dual-basket air fryer support (Turbo Tower fork).
 
-Thin layer over pyvesync 3.5.0 for the CAF-DC111S-AEU. Everything sent here was
-verified on a CAF-DC111S-AEU; move to pyvesync once upstream
-supports it.
+Thin layer over pyvesync for the CAF-DC111S-AEU. Starting and sending a cook use
+pyvesync (ready_start since 3.6.0); the other commands sent here were verified on
+a CAF-DC111S-AEU; move them to pyvesync once upstream supports them.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 import logging
 from typing import Any
 
 from pyvesync.base_devices.fryer_base import FryerState, VeSyncFryer
 from pyvesync.base_devices.vesyncbasedevice import VeSyncBaseDevice
-from pyvesync.const import BYPASSV2_SUB_DEVICE_PAYLOAD, AirFryerChamber, AirFryerCookStatus
+from pyvesync.const import (
+    BYPASSV2_SUB_DEVICE_PAYLOAD,
+    AirFryerChamber,
+    AirFryerCookStatus,
+    AirFryerPresetRecipe,
+    AirFryerSyncType,
+)
 
 from homeassistant.util import dt as dt_util
 
@@ -69,8 +75,6 @@ PROGRAM_LIMITS: dict[str, ProgramLimits] = {
     "Proof": ProgramLimits(30, 45, 1, 15, 720, 15, 30, 60),
 }
 
-RECIPE_TYPE = 3  # sent by the app for preset programs
-
 
 class FryerCommandError(Exception):
     """A fryer command was refused by the cloud."""
@@ -112,7 +116,7 @@ def panel_selected(device: VeSyncFryer, basket: AirFryerChamber | int) -> bool:
 
     The cloud reports ``standby`` with the chosen values (device test "observe").
     It refuses endCook then (11920000), so only the fryer can cancel it.
-    pyvesync 3.5.0 drops these values; see compat._fix_standby_selection.
+    pyvesync (up to 3.6.0) drops these values; see compat._fix_standby_selection.
     """
     state = basket_state(device, basket)
     return (
@@ -186,54 +190,46 @@ async def _call(device: VeSyncFryer, method: str, data: dict[str, Any]) -> dict[
     return inner.get("result") or {}
 
 
-def _mode_config(device: VeSyncFryer, program: str):
-    """Return pyvesync's preset config (recipe id/name) for an API mode string."""
-    for config in device.cook_modes.values():
-        if config.api_mode == program:
-            return config
-    raise ValueError(f"Unknown program {program}")
-
-
-def cook_config(
-    device: VeSyncFryer, basket: int, program: str, temperature: int, minutes: int
-) -> dict[str, Any]:
-    """Build one cookConfigs item."""
-    config = _mode_config(device, program)
-    return {
-        "chamber": basket,
-        "cookSetTime": minutes * 60,
-        "cookTemp": temperature,
-        "mode": program,
-        "recipeId": config.recipe_id,
-        "recipeName": config.recipe_name,
-        "recipeType": RECIPE_TYPE,
-    }
+def cook_recipe(
+    device: VeSyncFryer, program: str, temperature: int, minutes: int
+) -> AirFryerPresetRecipe:
+    """Return pyvesync's preset for a program with the entered values (°C, min)."""
+    recipe = device.get_mode_recipe(program)
+    if recipe is None:
+        raise ValueError(f"Unknown program {program}")
+    return replace(recipe, target_temp=temperature, temp_unit="c", cook_time=minutes * 60)
 
 
 async def start_cook(
     device: VeSyncFryer,
-    configs: list[dict[str, Any]],
+    basket: int | None,
+    first: AirFryerPresetRecipe,
+    second: AirFryerPresetRecipe | None = None,
     *,
     sync_type: int = 0,
     ready_start: bool = False,
 ) -> None:
-    """Start one or both baskets (startMultiCook).
+    """Start one basket, or both baskets when basket is None (startMultiCook).
 
     ready_start=True only sends the program; it starts with the button on the fryer.
+    For both baskets, Match (sync_type 1) cooks ``first`` in both.
     """
-    work_chamber = configs[0]["chamber"] if len(configs) == 1 else 4
-    await _call(
-        device,
-        "startMultiCook",
-        {
-            "accountId": device.manager.account_id,
-            "cookConfigs": configs,
-            "readyStart": ready_start,
-            "syncType": sync_type,
-            "tempUnit": "c",
-            "workChamber": work_chamber,
-        },
-    )
+    if basket is not None:
+        ok = await device.set_mode_from_recipe(
+            first, chamber=AirFryerChamber(basket), ready_start=ready_start
+        )
+    else:
+        mode = AirFryerSyncType(sync_type)
+        ok = await device.set_chamber_modes(
+            first,
+            None if mode == AirFryerSyncType.MATCH else second,
+            sync_type=mode,
+            ready_start=ready_start,
+        )
+    if not ok:
+        raise FryerCommandError(
+            "startMultiCook", getattr(device.last_response, "code", None)
+        )
 
 
 async def _chamber_command(

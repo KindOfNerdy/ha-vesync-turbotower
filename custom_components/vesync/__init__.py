@@ -24,7 +24,7 @@ from .services import async_setup_services
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
-# Turbo Tower fork: fix pyvesync 3.5.0 issues before any device is created.
+# Turbo Tower fork: fix pyvesync issues before any device is created.
 compat.apply()
 
 PLATFORMS = [

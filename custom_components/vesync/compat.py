@@ -1,4 +1,4 @@
-"""Runtime fixes for pyvesync 3.5.1 (Turbo Tower fork).
+"""Runtime fixes for pyvesync 3.6.0 (Turbo Tower fork).
 
 Each fix checks whether it is still needed and does nothing otherwise, so a
 newer pyvesync that fixes the problem upstream (possibly differently) is left
@@ -56,7 +56,7 @@ def _fix_bake_min_temp(entry: device_map.AirFryerMap) -> None:
 def _fix_air_fryer_firmware() -> None:
     """Also check firmware of air fryers.
 
-    pyvesync 3.5.0 leaves air fryers out of getFirmwareUpdateInfoList, so their
+    pyvesync (3.5.0 to 3.6.0) leaves air fryers out of getFirmwareUpdateInfoList, so their
     firmware shows as unknown. The endpoint answers fine for the CAF-DC111S-AEU
     (main 2.0.02, MCU 1.0.10), so query air fryers in a second request.
     """
@@ -106,7 +106,7 @@ def _fix_standby_selection() -> None:
 
     With the fryer on and a program chosen but not started, the cloud reports
     ``standby`` with cookTemp/cookSetTime/mode set (device test "observe"); a
-    switched-off basket reports zeros. pyvesync 3.5.0 clears them, so HA can't
+    switched-off basket reports zeros. pyvesync (3.5.0 to 3.6.0) clears them, so HA can't
     tell "chosen on the panel" from "off". Keep them on the standby state.
     Candidate for a pyvesync PR.
     """

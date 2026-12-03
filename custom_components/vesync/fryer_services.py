@@ -20,7 +20,7 @@ from .fryer import (
     OPTION_TO_PROGRAM,
     PROGRAM_OPTIONS,
     SYNC_TYPES,
-    cook_config,
+    cook_recipe,
     get_presets,
     is_dual_fryer,
     preset_values,
@@ -112,29 +112,32 @@ async def _start_cook(call: ServiceCall) -> None:
     basket = data["basket"]
     first = _values(coordinator, dev, data["program"], data.get("temperature"), data.get("duration"))
 
+    recipe_1 = cook_recipe(dev, *first)
+    recipe_2 = None
     if basket in ("1", "2"):
         check_startable(dev, int(basket))
-        configs = [cook_config(dev, int(basket), *first)]
+        target: int | None = int(basket)
         sync_type = 0
     else:
         for each in BASKETS:
             check_startable(dev, int(each))
+        target = None
         mode = data["mode"]
-        config_1 = cook_config(dev, 1, *first)
-        if mode == "match":
-            configs = [config_1, {**config_1, "chamber": 2}]
-        else:
+        if mode != "match":
             if "program_2" not in data:
                 raise validation_error("basket_2_missing")
             second = _values(
                 coordinator, dev, data["program_2"], data.get("temperature_2"), data.get("duration_2")
             )
-            configs = [config_1, cook_config(dev, 2, *second)]
+            recipe_2 = cook_recipe(dev, *second)
         sync_type = SYNC_TYPES[mode]
 
     ready = data["send_only"]
     await run_commands(
-        coordinator, lambda: start_cook(dev, configs, sync_type=sync_type, ready_start=ready)
+        coordinator,
+        lambda: start_cook(
+            dev, target, recipe_1, recipe_2, sync_type=sync_type, ready_start=ready
+        ),
     )
 
 
