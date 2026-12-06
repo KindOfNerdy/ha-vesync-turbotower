@@ -8,7 +8,6 @@ a CAF-DC111S-AEU; move them to pyvesync once upstream supports them.
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from datetime import datetime, timedelta
 import logging
 from typing import Any
 
@@ -22,7 +21,6 @@ from pyvesync.const import (
     AirFryerSyncType,
 )
 
-from homeassistant.util import dt as dt_util
 
 from .common import is_air_fryer
 
@@ -144,18 +142,6 @@ def can_stop(device: VeSyncFryer, basket: AirFryerChamber | int) -> bool:
     if state is None or state.cook_status not in STOPPABLE_STATUSES:
         return False
     return state.cook_status != AirFryerCookStatus.PULL_OUT or bool(state.cook_set_time)
-
-
-def state_end_time(state: FryerState) -> datetime | None:
-    """Return when a basket finishes, while it cooks or waits (Sync)."""
-    if state.cook_status not in RUNNING_STATUSES:
-        return None
-    remaining = state.total_time_remaining
-    if remaining is None:
-        return None
-    # Round to whole minutes so the state doesn't change on every poll.
-    end = dt_util.utcnow() + timedelta(seconds=remaining)
-    return end.replace(second=0, microsecond=0) + timedelta(minutes=1 if end.second >= 30 else 0)
 
 
 def basket_values(

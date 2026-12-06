@@ -15,13 +15,12 @@ Fork der offiziellen Home-Assistant-Integration **VeSync** mit Unterstützung f�
 
 ## Was dazukommt
 
-Aufgebaut wie die Core-Integrationen für Backöfen (Home Connect, Miele) und auf dem Core-Modell „je Korb“ ([home-assistant/core#191014](https://github.com/home-assistant/core/pull/191014)), damit es später ohne große Änderungen in Core passt.
+Basiert auf der VeSync-Integration von Home Assistant 2026.12, die je Korb schon Kochstatus, eingestellte Temperatur und Zeit, aktuelle Temperatur, Ende des Kochens, Buttons Pausieren/Fortsetzen/Stoppen und den Sync-Sensor hat. Aufgebaut wie die Core-Integrationen für Backöfen (Home Connect, Miele), damit es später ohne große Änderungen in Core passt. Dazu kommt:
 
-- Sensoren je Korb wie in Core: Kochstatus, eingestellte Temperatur und Zeit, aktuelle Temperatur, dazu **„fertig um“**
 - Ein am Gerät gewähltes, noch nicht gestartetes Programm bleibt sichtbar (Status „Standby“ mit Werten)
 - Schnellere Abfrage, solange ein Korb aktiv ist
 - Programm (Auswahlliste), Temperatur und Zeit je Korb; Werte kommen aus den Standards des Geräts
-- Buttons je Korb: **Starten** (legt sofort los, standardmäßig deaktiviert), **An Gerät senden** (Start mit der Taste am Gerät), Pausieren, Fortsetzen, Stoppen
+- Buttons je Korb: **Starten** (legt sofort los, standardmäßig deaktiviert), **An Gerät senden** (Start mit der Taste am Gerät)
 - Für beide Körbe: Startmodus (Unabhängig, Sync = gemeinsames Ende, Match), Beide starten, Beide an Gerät senden, Alle pausieren, Alle fortsetzen, Alle stoppen, Sync beenden
 - Ereignisse je Korb für Automationen: bereit, gestartet, pausiert, fortgesetzt, Korb gezogen, fertig, abgebrochen
 - Firmware-Anzeige für den Airfryer
@@ -45,6 +44,10 @@ data:
 ### Karte und Rezepte
 
 Für ein fertiges Dashboard gibt es eine eigene Karte, die [VeSync Air Fryer Card](https://github.com/KindOfNerdy/vesync-airfryer-card): Status, Bedienung beider Körbe und Rezeptliste in einer Karte, installierbar über den Marketplace. Im selben Repository liegt ein Skript-Blueprint („Turbo Tower recipe“), der Rezepte wie das Beispiel oben ohne YAML anlegt.
+
+### Umstieg auf 0.6.0
+
+Version 0.6.0 braucht Home Assistant 2026.12 und baut auf dessen VeSync-Integration auf. Pausieren, Fortsetzen und Stoppen je Korb sind jetzt die Buttons aus Core; vorhandene behalten ihre Entity-IDs. Der Sensor „Vorheizzeit“ entsteht nur noch bei Geräten mit Vorheizen und kann deshalb als nicht mehr bereitgestellt erscheinen – unter *Einstellungen → Geräte* entfernen.
 
 ### Umstieg von 0.3.x
 

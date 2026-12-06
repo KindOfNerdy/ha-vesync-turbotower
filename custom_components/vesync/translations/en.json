@@ -2,7 +2,10 @@
   "config": {
     "abort": {
       "already_configured": "VeSync account is already configured",
-      "wrong_account": "The account you are trying to re-authenticate is different from the one configured"
+      "unique_id_mismatch": "The account you are trying to use is different from the one configured",
+      "wrong_account": "The account you are trying to re-authenticate is different from the one configured",
+      "reauth_successful": "Re-authentication was successful",
+      "reconfigure_successful": "Reconfiguration was successful"
     },
     "error": {
       "api_response_error": "API response error",
@@ -22,6 +25,16 @@
         "description": "The VeSync integration needs to re-authenticate your account",
         "title": "Authentication expired for {name}"
       },
+      "reconfigure": {
+        "data": {
+          "password": "Password",
+          "username": "Email"
+        },
+        "data_description": {
+          "password": "Password associated with your VeSync account",
+          "username": "Email address associated with your VeSync account"
+        }
+      },
       "user": {
         "data": {
           "password": "Password",
@@ -38,6 +51,9 @@
   },
   "entity": {
     "binary_sensor": {
+      "sync_chambers": {
+        "name": "Sync baskets"
+      },
       "water_lacks": {
         "name": "Low water"
       },
@@ -46,23 +62,32 @@
       }
     },
     "button": {
+      "pause_cooking": {
+        "name": "Pause cooking"
+      },
+      "pause_cooking_basket": {
+        "name": "Basket {basket} pause cooking"
+      },
       "reset_filter": {
         "name": "Reset filter"
+      },
+      "resume_cooking": {
+        "name": "Resume cooking"
+      },
+      "resume_cooking_basket": {
+        "name": "Basket {basket} resume cooking"
+      },
+      "stop_cooking": {
+        "name": "Stop cooking"
+      },
+      "stop_cooking_basket": {
+        "name": "Basket {basket} stop cooking"
       },
       "basket_start": {
         "name": "Start basket {basket}"
       },
       "basket_send": {
         "name": "Send basket {basket} to fryer"
-      },
-      "basket_pause": {
-        "name": "Pause basket {basket}"
-      },
-      "basket_resume": {
-        "name": "Resume basket {basket}"
-      },
-      "basket_stop": {
-        "name": "Stop basket {basket}"
       },
       "start_both": {
         "name": "Start both baskets"
@@ -110,6 +135,11 @@
         }
       }
     },
+    "light": {
+      "nightlight": {
+        "name": "Night light"
+      }
+    },
     "number": {
       "mist_level": {
         "name": "Mist level"
@@ -125,9 +155,18 @@
       }
     },
     "select": {
+      "auto_preference": {
+        "name": "Auto mode preference",
+        "state": {
+          "default": "Default",
+          "efficient": "Efficient",
+          "quiet": "Quiet"
+        }
+      },
       "night_light_level": {
         "name": "Night light level",
         "state": {
+          "auto": "Auto",
           "bright": "Bright",
           "dim": "Dim",
           "off": "Off",
@@ -157,15 +196,52 @@
     },
     "sensor": {
       "air_quality": {
-        "name": "Air quality"
+        "name": "Air quality",
+        "state": {
+          "excellent": "Excellent",
+          "good": "Good",
+          "moderate": "Moderate",
+          "poor": "Poor"
+        }
+      },
+      "co2": {
+        "name": "Carbon dioxide"
+      },
+      "cook_end_time": {
+        "name": "Cooking end"
+      },
+      "cook_end_time_basket": {
+        "name": "Basket {basket} cooking end"
       },
       "cook_set_temp": {
+        "name": "Cooking set temperature"
+      },
+      "cook_set_temp_basket": {
         "name": "Basket {basket} cooking set temperature"
       },
       "cook_set_time": {
+        "name": "Cooking set time"
+      },
+      "cook_set_time_basket": {
         "name": "Basket {basket} cooking set time"
       },
       "cook_status": {
+        "name": "Cooking status",
+        "state": {
+          "appointing": "Appointing",
+          "cooking": "Cooking",
+          "cooking_end": "Cooking finished",
+          "cooking_stop": "Cooking stopped",
+          "heating": "Preheating",
+          "hold": "Hold",
+          "preheat_end": "Preheating finished",
+          "preheat_stop": "Preheating stopped",
+          "pull_out": "Drawer pulled out",
+          "ready": "Ready",
+          "standby": "Standby"
+        }
+      },
+      "cook_status_basket": {
         "name": "Basket {basket} cooking status",
         "state": {
           "appointing": "Appointing",
@@ -185,6 +261,9 @@
         "name": "Current power"
       },
       "current_temp": {
+        "name": "Current temperature"
+      },
+      "current_temp_basket": {
         "name": "Basket {basket} current temperature"
       },
       "current_voltage": {
@@ -205,11 +284,17 @@
       "filter_life": {
         "name": "Filter lifetime"
       },
+      "hepa_filter_life": {
+        "name": "HEPA filter lifetime"
+      },
       "preheat_set_time": {
+        "name": "Preheating set time"
+      },
+      "preheat_set_time_basket": {
         "name": "Basket {basket} preheating set time"
       },
-      "cook_end_time": {
-        "name": "Basket {basket} finish time"
+      "voc": {
+        "name": "Volatile organic compounds"
       }
     },
     "switch": {
@@ -224,6 +309,12 @@
       },
       "drying_mode_power_off": {
         "name": "Enable drying mode while power is off"
+      },
+      "light_detection": {
+        "name": "Light detection"
+      },
+      "mute": {
+        "name": "Mute"
       }
     },
     "event": {
@@ -249,8 +340,14 @@
     "api_response_error": {
       "message": "Invalid response from the VeSync API"
     },
+    "auto_preference_not_supported": {
+      "message": "This device does not support auto mode preferences"
+    },
     "invalid_auth": {
       "message": "Invalid authentication"
+    },
+    "nightlight_command_failed": {
+      "message": "Failed to control the night light"
     },
     "server_error": {
       "message": "Server error occurred while connecting to VeSync"
@@ -281,15 +378,6 @@
     },
     "panel_selected": {
       "message": "A program was chosen for basket {basket} on the fryer. Start or cancel it on the fryer."
-    },
-    "basket_not_cooking": {
-      "message": "Basket {basket} is not cooking."
-    },
-    "basket_not_paused": {
-      "message": "Basket {basket} is not paused."
-    },
-    "basket_not_active": {
-      "message": "Basket {basket} has nothing to stop."
     },
     "nothing_cooking": {
       "message": "No basket is cooking."

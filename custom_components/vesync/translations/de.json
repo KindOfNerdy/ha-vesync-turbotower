@@ -1,428 +1,519 @@
 {
-    "config": {
-        "abort": {
-            "already_configured": "VeSync-Konto ist bereits konfiguriert",
-            "wrong_account": "Das Konto, das du erneut authentifizieren möchtest, ist ein anderes als das konfigurierte."
-        },
-        "error": {
-            "api_response_error": "API-Antwort-Fehler",
-            "invalid_auth": "Ungültige Authentifizierung",
-            "server_error": "Serverfehler aufgetreten"
-        },
-        "step": {
-            "reauth_confirm": {
-                "data": {
-                    "password": "Passwort",
-                    "username": "E-Mail"
-                },
-                "data_description": {
-                    "password": "Das mit deinem VeSync-Konto verknüpfte Passwort",
-                    "username": "Die mit deinem VeSync-Konto verknüpfte E-Mail-Adresse"
-                },
-                "description": "Die VeSync-Integration muss dein Konto erneut authentifizieren",
-                "title": "Authentifizierung für {name} abgelaufen"
-            },
-            "user": {
-                "data": {
-                    "password": "Passwort",
-                    "username": "E-Mail"
-                },
-                "data_description": {
-                    "password": "Das mit deinem VeSync-Konto verknüpfte Passwort",
-                    "username": "Die mit deinem VeSync-Konto verknüpfte E-Mail-Adresse"
-                },
-                "description": "Gib das in der VeSync-App verwendete Konto ein. 2FA wird nicht unterstützt und muss deaktiviert werden.",
-                "title": "Benutzername und Passwort eingeben"
-            }
-        }
+  "config": {
+    "abort": {
+      "already_configured": "VeSync-Konto ist bereits konfiguriert",
+      "unique_id_mismatch": "Das Konto, das verwenden möchtest, unterscheidet sich vom konfigurierten Konto",
+      "wrong_account": "Das Konto, das du erneut authentifizieren möchtest, ist ein anderes als das konfigurierte.",
+      "reauth_successful": "Die erneute Authentifizierung war erfolgreich",
+      "reconfigure_successful": "Die Neukonfiguration war erfolgreich"
     },
-    "entity": {
-        "binary_sensor": {
-            "water_lacks": {
-                "name": "Wasserstand niedrig"
-            },
-            "water_tank_lifted": {
-                "name": "Wassertank angehoben"
-            }
-        },
-        "button": {
-            "reset_filter": {
-                "name": "Filter zurücksetzen"
-            },
-            "basket_start": {
-                "name": "Korb {basket} starten"
-            },
-            "basket_send": {
-                "name": "Korb {basket} an Gerät senden"
-            },
-            "basket_pause": {
-                "name": "Korb {basket} pausieren"
-            },
-            "basket_resume": {
-                "name": "Korb {basket} fortsetzen"
-            },
-            "basket_stop": {
-                "name": "Korb {basket} stoppen"
-            },
-            "start_both": {
-                "name": "Beide Körbe starten"
-            },
-            "send_both": {
-                "name": "Beide Körbe an Gerät senden"
-            },
-            "pause_all": {
-                "name": "Alle pausieren"
-            },
-            "resume_all": {
-                "name": "Alle fortsetzen"
-            },
-            "stop_all": {
-                "name": "Alle stoppen"
-            },
-            "quit_sync": {
-                "name": "Sync beenden"
-            }
-        },
-        "fan": {
-            "vesync": {
-                "state_attributes": {
-                    "preset_mode": {
-                        "state": {
-                            "auto": "Auto",
-                            "eco": "Eco",
-                            "normal": "Normal",
-                            "pet": "Haustier",
-                            "sleep": "Schlaf",
-                            "turbo": "Turbo"
-                        }
-                    }
-                }
-            }
-        },
-        "humidifier": {
-            "vesync": {
-                "state_attributes": {
-                    "mode": {
-                        "state": {
-                            "humidity": "Luftfeuchtigkeit"
-                        }
-                    }
-                }
-            }
-        },
-        "number": {
-            "mist_level": {
-                "name": "Nebelstufe"
-            },
-            "basket_temperature": {
-                "name": "Korb {basket} Temperatur"
-            },
-            "basket_time": {
-                "name": "Korb {basket} Zeit"
-            }
-        },
-        "select": {
-            "night_light_level": {
-                "name": "Nachtlicht-Stufe",
-                "state": {
-                    "bright": "Hell",
-                    "dim": "Gedimmt",
-                    "off": "Aus",
-                    "on": "Ein"
-                }
-            },
-            "start_mode": {
-                "name": "Startmodus für beide Körbe",
-                "state": {
-                    "separate": "Unabhängig",
-                    "sync": "Sync (gemeinsames Ende)",
-                    "match": "Match (Werte von Korb 1 für beide)"
-                }
-            },
-            "basket_program": {
-                "name": "Korb {basket} Programm",
-                "state": {
-                    "airfry": "Air Fry",
-                    "bake": "Backen",
-                    "roast": "Braten",
-                    "grill": "Grillen",
-                    "reheat": "Aufwärmen",
-                    "dry": "Dörren",
-                    "proof": "Gären"
-                }
-            }
-        },
-        "sensor": {
-            "air_quality": {
-                "name": "Luftqualität"
-            },
-            "cook_set_temp": {
-                "name": "Korb {basket} eingestellte Kochtemperatur"
-            },
-            "cook_set_time": {
-                "name": "Korb {basket} eingestellte Kochzeit"
-            },
-            "cook_status": {
-                "name": "Korb {basket} Kochstatus",
-                "state": {
-                    "cooking": "Kochen",
-                    "cooking_end": "Kochen beendet",
-                    "cooking_stop": "Kochen gestoppt",
-                    "heating": "Vorheizen",
-                    "preheat_end": "Vorheizen abgeschlossen",
-                    "preheat_stop": "Vorheizen gestoppt",
-                    "pull_out": "Schublade herausgezogen",
-                    "standby": "Standby",
-                    "ready": "Bereit",
-                    "hold": "Wartet",
-                    "appointing": "Geplant"
-                }
-            },
-            "current_power": {
-                "name": "Aktuelle Leistung"
-            },
-            "current_temp": {
-                "name": "Korb {basket} aktuelle Temperatur"
-            },
-            "current_voltage": {
-                "name": "Aktuelle Spannung"
-            },
-            "energy_month": {
-                "name": "Monatlicher Energieverbrauch"
-            },
-            "energy_today": {
-                "name": "Energieverbrauch heute"
-            },
-            "energy_week": {
-                "name": "Wöchentlicher Energieverbrauch"
-            },
-            "energy_year": {
-                "name": "Jährlicher Energieverbrauch"
-            },
-            "filter_life": {
-                "name": "Restlebensdauer des Filters"
-            },
-            "preheat_set_time": {
-                "name": "Korb {basket} eingestellte Vorheizzeit"
-            },
-            "cook_end_time": {
-                "name": "Korb {basket} fertig um"
-            }
-        },
-        "switch": {
-            "auto_off_config": {
-                "name": "Auto-Aus"
-            },
-            "child_lock": {
-                "name": "Kindersicherung"
-            },
-            "display": {
-                "name": "Display"
-            },
-            "drying_mode_power_off": {
-                "name": "Im ausgeschalteten Zustand Trocknungsmodus aktivieren"
-            }
-        },
-        "event": {
-            "basket_event": {
-                "name": "Korb {basket} Ereignis",
-                "state_attributes": {
-                    "event_type": {
-                        "state": {
-                            "ready": "Bereit",
-                            "started": "Gestartet",
-                            "paused": "Pausiert",
-                            "resumed": "Fortgesetzt",
-                            "basket_out": "Korb geöffnet",
-                            "finished": "Fertig",
-                            "stopped": "Abgebrochen"
-                        }
-                    }
-                }
-            }
-        }
+    "error": {
+      "api_response_error": "API-Antwort-Fehler",
+      "invalid_auth": "Ungültige Authentifizierung",
+      "server_error": "Serverfehler aufgetreten"
     },
-    "exceptions": {
-        "api_response_error": {
-            "message": "Ungültige Antwort von der VeSync-API"
+    "step": {
+      "reauth_confirm": {
+        "data": {
+          "password": "Passwort",
+          "username": "E-Mail"
         },
-        "invalid_auth": {
-            "message": "Ungültige Authentifizierung"
+        "data_description": {
+          "password": "Das mit deinem VeSync-Konto verknüpfte Passwort",
+          "username": "Die mit deinem VeSync-Konto verknüpfte E-Mail-Adresse"
         },
-        "server_error": {
-            "message": "Beim Verbindungsaufbau zu VeSync ist ein Serverfehler aufgetreten."
+        "description": "Die VeSync-Integration muss dein Konto erneut authentifizieren",
+        "title": "Authentifizierung für {name} abgelaufen"
+      },
+      "reconfigure": {
+        "data": {
+          "password": "Passwort",
+          "username": "E-Mail"
         },
-        "invalid_values": {
-            "message": "Ungültige Werte: {details}"
-        },
-        "command_failed": {
-            "message": "Der Airfryer hat den Befehl {command} abgelehnt (Code {code})."
-        },
-        "no_fryer": {
-            "message": "Kein Airfryer mit zwei Körben gefunden."
-        },
-        "choose_fryer": {
-            "message": "Es gibt mehrere Airfryer. Bitte einen auswählen."
-        },
-        "not_a_fryer": {
-            "message": "Das gewählte Gerät ist kein Airfryer mit zwei Körben."
-        },
-        "not_in_sync": {
-            "message": "Der Airfryer ist nicht im Sync-Modus."
-        },
-        "basket_busy": {
-            "message": "Korb {basket} ist belegt. Werte ändern oder starten geht gerade nicht."
-        },
-        "basket_out": {
-            "message": "Die Schublade von Korb {basket} ist herausgezogen."
-        },
-        "panel_selected": {
-            "message": "Für Korb {basket} wurde am Gerät ein Programm gewählt. Bitte am Gerät starten oder abbrechen."
-        },
-        "basket_not_cooking": {
-            "message": "Korb {basket} gart gerade nicht."
-        },
-        "basket_not_paused": {
-            "message": "Korb {basket} ist nicht pausiert."
-        },
-        "basket_not_active": {
-            "message": "In Korb {basket} gibt es nichts zu stoppen."
-        },
-        "nothing_cooking": {
-            "message": "Kein Korb gart gerade."
-        },
-        "nothing_paused": {
-            "message": "Kein Korb ist pausiert."
-        },
-        "nothing_active": {
-            "message": "In keinem Korb gibt es etwas zu stoppen."
-        },
-        "basket_2_missing": {
-            "message": "Bitte ein Programm für Korb 2 wählen (oder Match nutzen)."
-        },
-        "command_not_accepted": {
-            "message": "Der Airfryer hat den Befehl {command} nicht angenommen. Details stehen im Protokoll."
+        "data_description": {
+          "password": "Das mit deinem VeSync-Konto verknüpfte Passwort",
+          "username": "Die mit deinem VeSync-Konto verknüpfte E-Mail-Adresse"
         }
-    },
-    "services": {
-        "update_devices": {
-            "description": "Fügt neue VeSync-Geräte zu Home Assistant hinzu.",
-            "name": "Geräte aktualisieren"
+      },
+      "user": {
+        "data": {
+          "password": "Passwort",
+          "username": "E-Mail"
         },
-        "start_cook": {
-            "name": "Garen starten",
-            "description": "Startet einen oder beide Körbe eines Airfryers mit zwei Körben mit den angegebenen Werten. Temperatur und Zeit kommen, wenn leer, aus dem Gerätestandard des Programms.",
-            "fields": {
-                "device_id": {
-                    "name": "Airfryer",
-                    "description": "Leer lassen, wenn du nur einen Airfryer hast."
-                },
-                "basket": {
-                    "name": "Korb",
-                    "description": "1 (oben), 2 (unten) oder beide Körbe."
-                },
-                "program": {
-                    "name": "Programm",
-                    "description": "Garprogramm (bei beiden Körben: für Korb 1)."
-                },
-                "temperature": {
-                    "name": "Temperatur",
-                    "description": "Leer lassen für den Gerätestandard des Programms."
-                },
-                "duration": {
-                    "name": "Zeit",
-                    "description": "Garzeit in Minuten. Leer lassen für den Gerätestandard des Programms."
-                },
-                "send_only": {
-                    "name": "Nur an Gerät senden",
-                    "description": "An (Standard): Programm nur senden, gestartet wird mit der Start-Taste am Gerät. Aus: heizt sofort los, auf eigene Gefahr."
-                },
-                "mode": {
-                    "name": "Modus für beide Körbe",
-                    "description": "Unabhängig: jeder Korb mit eigener Zeit. Sync: beide werden gleichzeitig fertig. Match: Korb 2 übernimmt die Werte von Korb 1."
-                },
-                "program_2": {
-                    "name": "Programm Korb 2",
-                    "description": "Nur bei Unabhängig oder Sync."
-                },
-                "temperature_2": {
-                    "name": "Temperatur Korb 2",
-                    "description": "Leer lassen für den Gerätestandard des Programms."
-                },
-                "duration_2": {
-                    "name": "Zeit Korb 2",
-                    "description": "Garzeit in Minuten. Leer lassen für den Gerätestandard des Programms."
-                }
-            },
-            "sections": {
-                "basket_2": {
-                    "name": "Beide Körbe",
-                    "description": "Nur nötig, wenn beide Körbe starten."
-                }
-            }
+        "data_description": {
+          "password": "Das mit deinem VeSync-Konto verknüpfte Passwort",
+          "username": "Die mit deinem VeSync-Konto verknüpfte E-Mail-Adresse"
         },
-        "set_preset": {
-            "name": "Programm-Standard ändern",
-            "description": "Ändert Temperatur und Zeit, die das Gerät für ein Programm vorschlägt – auch am Bedienfeld.",
-            "fields": {
-                "device_id": {
-                    "name": "Airfryer",
-                    "description": "Leer lassen, wenn du nur einen Airfryer hast."
-                },
-                "program": {
-                    "name": "Programm",
-                    "description": "Programm, dessen Standard geändert wird."
-                },
-                "temperature": {
-                    "name": "Temperatur",
-                    "description": "Neue Standard-Temperatur."
-                },
-                "duration": {
-                    "name": "Zeit",
-                    "description": "Neue Standard-Zeit in Minuten."
-                }
-            }
-        },
-        "reset_preset": {
-            "name": "Programm-Standard zurücksetzen",
-            "description": "Setzt den Standard eines Programms auf den Werkswert zurück.",
-            "fields": {
-                "device_id": {
-                    "name": "Airfryer",
-                    "description": "Leer lassen, wenn du nur einen Airfryer hast."
-                },
-                "program": {
-                    "name": "Programm",
-                    "description": "Programm, das zurückgesetzt wird."
-                }
-            }
-        }
-    },
-    "selector": {
-        "program": {
-            "options": {
-                "airfry": "Air Fry",
-                "bake": "Backen",
-                "roast": "Braten",
-                "grill": "Grillen",
-                "reheat": "Aufwärmen",
-                "dry": "Dörren",
-                "proof": "Gären"
-            }
-        },
-        "start_mode": {
-            "options": {
-                "separate": "Unabhängig",
-                "sync": "Sync (gemeinsames Ende)",
-                "match": "Match (Werte von Korb 1 für beide)"
-            }
-        },
-        "start_basket": {
-            "options": {
-                "1": "Korb 1 (oben)",
-                "2": "Korb 2 (unten)",
-                "both": "Beide Körbe"
-            }
-        }
+        "description": "Gib das in der VeSync-App verwendete Konto ein. 2FA wird nicht unterstützt und muss deaktiviert werden.",
+        "title": "Benutzername und Passwort eingeben"
+      }
     }
+  },
+  "entity": {
+    "binary_sensor": {
+      "sync_chambers": {
+        "name": "Körbe synchronisieren"
+      },
+      "water_lacks": {
+        "name": "Wasserstand niedrig"
+      },
+      "water_tank_lifted": {
+        "name": "Wassertank angehoben"
+      }
+    },
+    "button": {
+      "pause_cooking": {
+        "name": "Kochen pausieren"
+      },
+      "pause_cooking_basket": {
+        "name": "Korb {basket} Kochen pausieren"
+      },
+      "reset_filter": {
+        "name": "Filter zurücksetzen"
+      },
+      "resume_cooking": {
+        "name": "Kochen fortsetzen"
+      },
+      "resume_cooking_basket": {
+        "name": "Korb {basket} Kochen fortsetzen"
+      },
+      "stop_cooking": {
+        "name": "Kochen stoppen"
+      },
+      "stop_cooking_basket": {
+        "name": "Korb {basket} Kochen stoppen"
+      },
+      "basket_start": {
+        "name": "Korb {basket} starten"
+      },
+      "basket_send": {
+        "name": "Korb {basket} an Gerät senden"
+      },
+      "start_both": {
+        "name": "Beide Körbe starten"
+      },
+      "send_both": {
+        "name": "Beide Körbe an Gerät senden"
+      },
+      "pause_all": {
+        "name": "Alle pausieren"
+      },
+      "resume_all": {
+        "name": "Alle fortsetzen"
+      },
+      "stop_all": {
+        "name": "Alle stoppen"
+      },
+      "quit_sync": {
+        "name": "Sync beenden"
+      }
+    },
+    "fan": {
+      "vesync": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "eco": "Eco",
+              "normal": "Normal",
+              "pet": "Haustier",
+              "sleep": "Schlaf",
+              "turbo": "Turbo"
+            }
+          }
+        }
+      }
+    },
+    "humidifier": {
+      "vesync": {
+        "state_attributes": {
+          "mode": {
+            "state": {
+              "humidity": "Luftfeuchtigkeit"
+            }
+          }
+        }
+      }
+    },
+    "light": {
+      "nightlight": {
+        "name": "Nachtlicht"
+      }
+    },
+    "number": {
+      "mist_level": {
+        "name": "Nebelstufe"
+      },
+      "warm_mist_level": {
+        "name": "Warmnebelstufe"
+      },
+      "basket_temperature": {
+        "name": "Korb {basket} Temperatur"
+      },
+      "basket_time": {
+        "name": "Korb {basket} Zeit"
+      }
+    },
+    "select": {
+      "auto_preference": {
+        "name": "Automodus-Einstellung",
+        "state": {
+          "default": "Standard",
+          "efficient": "Effizient",
+          "quiet": "Leise"
+        }
+      },
+      "night_light_level": {
+        "name": "Nachtlicht-Stufe",
+        "state": {
+          "auto": "Auto",
+          "bright": "Hell",
+          "dim": "Gedimmt",
+          "off": "Aus",
+          "on": "Ein"
+        }
+      },
+      "start_mode": {
+        "name": "Startmodus für beide Körbe",
+        "state": {
+          "separate": "Unabhängig",
+          "sync": "Sync (gemeinsames Ende)",
+          "match": "Match (Werte von Korb 1 für beide)"
+        }
+      },
+      "basket_program": {
+        "name": "Korb {basket} Programm",
+        "state": {
+          "airfry": "Air Fry",
+          "bake": "Backen",
+          "roast": "Braten",
+          "grill": "Grillen",
+          "reheat": "Aufwärmen",
+          "dry": "Dörren",
+          "proof": "Gären"
+        }
+      }
+    },
+    "sensor": {
+      "air_quality": {
+        "name": "Luftqualität",
+        "state": {
+          "excellent": "Ausgezeichnet",
+          "good": "Gut",
+          "moderate": "Mäßig",
+          "poor": "Schlecht"
+        }
+      },
+      "co2": {
+        "name": "Kohlendioxid"
+      },
+      "cook_end_time": {
+        "name": "Ende des Kochens"
+      },
+      "cook_end_time_basket": {
+        "name": "Korb {basket} Ende des Kochens"
+      },
+      "cook_set_temp": {
+        "name": "Eingestellte Kochtemperatur"
+      },
+      "cook_set_temp_basket": {
+        "name": "Korb {basket} Soll-Kochtemperatur"
+      },
+      "cook_set_time": {
+        "name": "Eingestellte Kochzeit"
+      },
+      "cook_set_time_basket": {
+        "name": "Korb {basket} Soll-Kochzeit"
+      },
+      "cook_status": {
+        "name": "Kochstatus",
+        "state": {
+          "appointing": "Geplant",
+          "cooking": "Kochen",
+          "cooking_end": "Kochen beendet",
+          "cooking_stop": "Kochen gestoppt",
+          "heating": "Vorheizen",
+          "hold": "Halten",
+          "preheat_end": "Vorheizen abgeschlossen",
+          "preheat_stop": "Vorheizen gestoppt",
+          "pull_out": "Schublade herausgezogen",
+          "ready": "Bereit",
+          "standby": "Standby"
+        }
+      },
+      "cook_status_basket": {
+        "name": "Korb {basket} Kochstatus",
+        "state": {
+          "appointing": "Geplant",
+          "cooking": "Kochen",
+          "cooking_end": "Kochen beendet",
+          "cooking_stop": "Kochen gestoppt",
+          "heating": "Vorheizen",
+          "hold": "Halten",
+          "preheat_end": "Vorheizen abgeschlossen",
+          "preheat_stop": "Vorheizen gestoppt",
+          "pull_out": "Schublade herausgezogen",
+          "ready": "Bereit",
+          "standby": "Standby"
+        }
+      },
+      "current_power": {
+        "name": "Aktuelle Leistung"
+      },
+      "current_temp": {
+        "name": "Aktuelle Temperatur"
+      },
+      "current_temp_basket": {
+        "name": "Korb {basket} Ist-Temperatur"
+      },
+      "current_voltage": {
+        "name": "Aktuelle Spannung"
+      },
+      "energy_month": {
+        "name": "Monatlicher Energieverbrauch"
+      },
+      "energy_today": {
+        "name": "Energieverbrauch heute"
+      },
+      "energy_week": {
+        "name": "Wöchentlicher Energieverbrauch"
+      },
+      "energy_year": {
+        "name": "Jährlicher Energieverbrauch"
+      },
+      "filter_life": {
+        "name": "Restlebensdauer des Filters"
+      },
+      "hepa_filter_life": {
+        "name": "HEPA-Filter-Lebensdauer"
+      },
+      "preheat_set_time": {
+        "name": "Eingestellte Vorheizzeit"
+      },
+      "preheat_set_time_basket": {
+        "name": "Korb {basket} eingestellte Vorheizzeit"
+      },
+      "voc": {
+        "name": "VOC"
+      }
+    },
+    "switch": {
+      "auto_off_config": {
+        "name": "Auto-Aus"
+      },
+      "child_lock": {
+        "name": "Kindersicherung"
+      },
+      "display": {
+        "name": "Display"
+      },
+      "drying_mode_power_off": {
+        "name": "Im ausgeschalteten Zustand Trocknungsmodus aktivieren"
+      },
+      "light_detection": {
+        "name": "Lichterkennung"
+      },
+      "mute": {
+        "name": "Stummschalten"
+      }
+    },
+    "event": {
+      "basket_event": {
+        "name": "Korb {basket} Ereignis",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "ready": "Bereit",
+              "started": "Gestartet",
+              "paused": "Pausiert",
+              "resumed": "Fortgesetzt",
+              "basket_out": "Korb geöffnet",
+              "finished": "Fertig",
+              "stopped": "Abgebrochen"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "api_response_error": {
+      "message": "Ungültige Antwort von der VeSync-API"
+    },
+    "auto_preference_not_supported": {
+      "message": "Dieses Gerät unterstützt keine Automodus-Einstellung"
+    },
+    "invalid_auth": {
+      "message": "Ungültige Authentifizierung"
+    },
+    "nightlight_command_failed": {
+      "message": "Das Nachtlicht konnte nicht gesteuert werden"
+    },
+    "server_error": {
+      "message": "Beim Verbindungsaufbau zu VeSync ist ein Serverfehler aufgetreten."
+    },
+    "invalid_values": {
+      "message": "Ungültige Werte: {details}"
+    },
+    "command_failed": {
+      "message": "Der Airfryer hat den Befehl {command} abgelehnt (Code {code})."
+    },
+    "no_fryer": {
+      "message": "Kein Airfryer mit zwei Körben gefunden."
+    },
+    "choose_fryer": {
+      "message": "Es gibt mehrere Airfryer. Bitte einen auswählen."
+    },
+    "not_a_fryer": {
+      "message": "Das gewählte Gerät ist kein Airfryer mit zwei Körben."
+    },
+    "not_in_sync": {
+      "message": "Der Airfryer ist nicht im Sync-Modus."
+    },
+    "basket_busy": {
+      "message": "Korb {basket} ist belegt. Werte ändern oder starten geht gerade nicht."
+    },
+    "basket_out": {
+      "message": "Die Schublade von Korb {basket} ist herausgezogen."
+    },
+    "panel_selected": {
+      "message": "Für Korb {basket} wurde am Gerät ein Programm gewählt. Bitte am Gerät starten oder abbrechen."
+    },
+    "nothing_cooking": {
+      "message": "Kein Korb gart gerade."
+    },
+    "nothing_paused": {
+      "message": "Kein Korb ist pausiert."
+    },
+    "nothing_active": {
+      "message": "In keinem Korb gibt es etwas zu stoppen."
+    },
+    "basket_2_missing": {
+      "message": "Bitte ein Programm für Korb 2 wählen (oder Match nutzen)."
+    },
+    "command_not_accepted": {
+      "message": "Der Airfryer hat den Befehl {command} nicht angenommen. Details stehen im Protokoll."
+    }
+  },
+  "services": {
+    "update_devices": {
+      "description": "Fügt neue VeSync-Geräte zu Home Assistant hinzu.",
+      "name": "Geräte aktualisieren"
+    },
+    "start_cook": {
+      "name": "Garen starten",
+      "description": "Startet einen oder beide Körbe eines Airfryers mit zwei Körben mit den angegebenen Werten. Temperatur und Zeit kommen, wenn leer, aus dem Gerätestandard des Programms.",
+      "fields": {
+        "device_id": {
+          "name": "Airfryer",
+          "description": "Leer lassen, wenn du nur einen Airfryer hast."
+        },
+        "basket": {
+          "name": "Korb",
+          "description": "1 (oben), 2 (unten) oder beide Körbe."
+        },
+        "program": {
+          "name": "Programm",
+          "description": "Garprogramm (bei beiden Körben: für Korb 1)."
+        },
+        "temperature": {
+          "name": "Temperatur",
+          "description": "Leer lassen für den Gerätestandard des Programms."
+        },
+        "duration": {
+          "name": "Zeit",
+          "description": "Garzeit in Minuten. Leer lassen für den Gerätestandard des Programms."
+        },
+        "send_only": {
+          "name": "Nur an Gerät senden",
+          "description": "An (Standard): Programm nur senden, gestartet wird mit der Start-Taste am Gerät. Aus: heizt sofort los, auf eigene Gefahr."
+        },
+        "mode": {
+          "name": "Modus für beide Körbe",
+          "description": "Unabhängig: jeder Korb mit eigener Zeit. Sync: beide werden gleichzeitig fertig. Match: Korb 2 übernimmt die Werte von Korb 1."
+        },
+        "program_2": {
+          "name": "Programm Korb 2",
+          "description": "Nur bei Unabhängig oder Sync."
+        },
+        "temperature_2": {
+          "name": "Temperatur Korb 2",
+          "description": "Leer lassen für den Gerätestandard des Programms."
+        },
+        "duration_2": {
+          "name": "Zeit Korb 2",
+          "description": "Garzeit in Minuten. Leer lassen für den Gerätestandard des Programms."
+        }
+      },
+      "sections": {
+        "basket_2": {
+          "name": "Beide Körbe",
+          "description": "Nur nötig, wenn beide Körbe starten."
+        }
+      }
+    },
+    "set_preset": {
+      "name": "Programm-Standard ändern",
+      "description": "Ändert Temperatur und Zeit, die das Gerät für ein Programm vorschlägt – auch am Bedienfeld.",
+      "fields": {
+        "device_id": {
+          "name": "Airfryer",
+          "description": "Leer lassen, wenn du nur einen Airfryer hast."
+        },
+        "program": {
+          "name": "Programm",
+          "description": "Programm, dessen Standard geändert wird."
+        },
+        "temperature": {
+          "name": "Temperatur",
+          "description": "Neue Standard-Temperatur."
+        },
+        "duration": {
+          "name": "Zeit",
+          "description": "Neue Standard-Zeit in Minuten."
+        }
+      }
+    },
+    "reset_preset": {
+      "name": "Programm-Standard zurücksetzen",
+      "description": "Setzt den Standard eines Programms auf den Werkswert zurück.",
+      "fields": {
+        "device_id": {
+          "name": "Airfryer",
+          "description": "Leer lassen, wenn du nur einen Airfryer hast."
+        },
+        "program": {
+          "name": "Programm",
+          "description": "Programm, das zurückgesetzt wird."
+        }
+      }
+    }
+  },
+  "selector": {
+    "program": {
+      "options": {
+        "airfry": "Air Fry",
+        "bake": "Backen",
+        "roast": "Braten",
+        "grill": "Grillen",
+        "reheat": "Aufwärmen",
+        "dry": "Dörren",
+        "proof": "Gären"
+      }
+    },
+    "start_mode": {
+      "options": {
+        "separate": "Unabhängig",
+        "sync": "Sync (gemeinsames Ende)",
+        "match": "Match (Werte von Korb 1 für beide)"
+      }
+    },
+    "start_basket": {
+      "options": {
+        "1": "Korb 1 (oben)",
+        "2": "Korb 2 (unten)",
+        "both": "Beide Körbe"
+      }
+    }
+  }
 }

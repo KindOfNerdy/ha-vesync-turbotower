@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Awaitable, Callable, Iterable
+import re
 from typing import override
 
 from pyvesync.base_devices.fryer_base import VeSyncFryer
@@ -22,7 +23,10 @@ from homeassistant.components.button import ButtonEntity
 from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.components.select import SelectEntity
 from homeassistant.const import UnitOfTemperature, UnitOfTime
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.helpers import entity_registry as er
 
 from .const import DOMAIN
 from .coordinator import VeSyncDataCoordinator
@@ -320,8 +324,9 @@ def number_entities(devices, coordinator) -> list[NumberEntity]:
 
 # --- button ---------------------------------------------------------------------
 
-# Per basket: start, send (start on the fryer), pause, resume, stop.
-BASKET_ACTIONS = ("start", "send", "pause", "resume", "stop")
+# Per basket: start, send (start on the fryer). Pause, resume and stop per
+# basket come from Core (button.py, FRYER_BUTTON_DESCRIPTIONS).
+BASKET_ACTIONS = ("start", "send")
 # For the whole fryer.
 FRYER_ACTIONS = ("start_both", "send_both", "pause_all", "resume_all", "stop_all", "quit_sync")
 
@@ -375,17 +380,6 @@ class FryerButton(FryerEntity, ButtonEntity):
                     dev, None, first, second, sync_type=SYNC_TYPES[mode], ready_start=ready
                 ),
             )
-        elif action == "pause":
-            if cook_status(dev, self._basket) != AirFryerCookStatus.COOKING:
-                raise validation_error("basket_not_cooking", basket=str(self._basket))
-            await run_commands(self.coordinator, lambda: pause_baskets(dev, [self._basket]))
-        elif action == "resume":
-            if cook_status(dev, self._basket) != AirFryerCookStatus.COOK_STOP:
-                raise validation_error("basket_not_paused", basket=str(self._basket))
-            await run_commands(self.coordinator, lambda: resume_baskets(dev, [self._basket]))
-        elif action == "stop":
-            self._check_stoppable([self._basket])
-            await run_commands(self.coordinator, lambda: end_baskets(dev, [self._basket]))
         elif action == "pause_all":
             baskets = self._baskets_in(AirFryerCookStatus.COOKING)
             if not baskets:
@@ -411,8 +405,6 @@ class FryerButton(FryerEntity, ButtonEntity):
             if panel_selected(self.device, basket):
                 raise validation_error("panel_selected", basket=str(basket))
         if not any(can_stop(self.device, b) for b in baskets):
-            if len(baskets) == 1:
-                raise validation_error("basket_not_active", basket=str(baskets[0]))
             raise validation_error("nothing_active")
 
 
@@ -424,3 +416,27 @@ def button_entities(devices, coordinator) -> list[ButtonEntity]:
             entities += [FryerButton(dev, coordinator, a, basket) for a in BASKET_ACTIONS]
         entities += [FryerButton(dev, coordinator, a) for a in FRYER_ACTIONS]
     return entities
+
+
+# Fork <= 0.5.0 had its own pause/resume/stop buttons per basket. Core 2026.12 has
+# them too, under other unique IDs. Move the old registry entries to the Core IDs so
+# entity IDs, names and dashboards stay.
+_OLD_BASKET_BUTTON = re.compile(r"^(?P<base>.+)-basket(?P<basket>[12])-(?P<action>pause|resume|stop)$")
+
+
+@callback
+def async_migrate_basket_buttons(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Give the fork's old per-basket buttons Core's unique IDs."""
+    registry = er.async_get(hass)
+    for entity in er.async_entries_for_config_entry(registry, entry.entry_id):
+        if entity.domain != "button" or not (
+            match := _OLD_BASKET_BUTTON.match(entity.unique_id)
+        ):
+            continue
+        new_id = f"{match['base']}-{match['action']}_cooking"
+        if match["basket"] == "2":
+            new_id += "-chamber_2"
+        if registry.async_get_entity_id("button", DOMAIN, new_id):
+            registry.async_remove(entity.entity_id)
+        else:
+            registry.async_update_entity(entity.entity_id, new_unique_id=new_id)

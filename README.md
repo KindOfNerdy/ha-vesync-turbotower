@@ -17,13 +17,12 @@ Fork of the official Home Assistant **VeSync** integration that adds support for
 
 ## Added
 
-Built like the Core integrations for ovens (Home Connect, Miele) and on Core's per-basket model ([home-assistant/core#191014](https://github.com/home-assistant/core/pull/191014)), so it can move into Core later without big changes.
+Based on the VeSync integration of Home Assistant 2026.12, which already has per basket: cooking status, set temperature and time, current temperature, cooking end, Pause/Resume/Stop buttons and the Sync sensor. Built like the Core integrations for ovens (Home Connect, Miele), so it can move into Core later without big changes. On top of that:
 
-- Sensors per basket as in Core: cooking status, set temperature and time, current temperature, plus **finish time**
 - A program chosen on the fryer but not started stays visible (status "Standby" with its values)
 - Faster polling while a basket is active
 - Program (dropdown), temperature and time per basket; values come from the fryer's presets
-- Buttons per basket: **Start** (starts right away, disabled by default), **Send to fryer** (start with the button on the fryer), Pause, Resume, Stop
+- Buttons per basket: **Start** (starts right away, disabled by default), **Send to fryer** (start with the button on the fryer)
 - For both baskets: start mode (Separate, Sync = finish together, Match), Start both, Send both to fryer, Pause all, Resume all, Stop all, Leave Sync
 - Events per basket for automations: ready, started, paused, resumed, basket out, finished, stopped
 - Firmware shown for the air fryer
@@ -47,6 +46,10 @@ data:
 ### Card and recipes
 
 For a ready-made dashboard there is a separate card, [VeSync Air Fryer Card](https://github.com/KindOfNerdy/vesync-airfryer-card): status, controls for both baskets and a recipe list in one card, installable from the Marketplace. The same repository has a script blueprint ("Turbo Tower recipe") that creates recipes like the example above without writing YAML.
+
+### Upgrading to 0.6.0
+
+Version 0.6.0 needs Home Assistant 2026.12 and is based on its VeSync integration. Pause, Resume and Stop per basket are now Core's buttons; existing ones keep their entity IDs. The "preheating set time" sensor is only created for fryers with a preheat function, so it may show as no longer provided – you can remove it under *Settings → Devices*.
 
 ### Upgrading from 0.3.x
 

@@ -17,7 +17,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.device_registry import AnyDeviceEntry
 from homeassistant.helpers.typing import ConfigType
 
-from . import compat
+from . import compat, fryer_entities
 from .const import DOMAIN
 from .coordinator import VesyncConfigEntry, VeSyncDataCoordinator
 from .services import async_setup_services
@@ -94,6 +94,9 @@ async def async_setup_entry(
             unique_id=manager.account_id,
             minor_version=3,
         )
+
+    # Turbo Tower fork: move old basket buttons to Core's unique IDs.
+    fryer_entities.async_migrate_basket_buttons(hass, config_entry)
 
     await hass.config_entries.async_forward_entry_setups(config_entry, PLATFORMS)
 
